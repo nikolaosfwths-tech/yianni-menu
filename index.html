@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YIANNI Restaurant · Kardamena</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+  :root {
+    --gold: #B8953F;
+    --gold-light: #D4AF6A;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE7DB;
+    --text: #2C2416;
+    --text-light: #6B5B3E;
+    --text-muted: #9E8C70;
+    --white: #FDFAF5;
+    --border: rgba(184,149,63,0.25);
+    --shadow: rgba(44,36,22,0.12);
+    --serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    --sans: 'Montserrat', 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 120px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--white);
+    padding: 22px 16px 14px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px var(--shadow);
+  }
+  .header-logo {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .header-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.32em;
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+  .lang-bar {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .lang-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 5px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  /* ── CATEGORY NAV ── */
+  .cat-nav {
+    position: sticky;
+    top: 0px;
+    z-index: 90;
+    background: var(--cream-dark);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cat-nav::-webkit-scrollbar { display: none; }
+  .cat-nav-inner {
+    display: flex;
+    padding: 0 6px;
+    min-width: max-content;
+  }
+  .cat-nav-btn {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-family: var(--sans);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    padding: 13px 13px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .cat-nav-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 0 24px;
+  }
+
+  /* ── SECTION ── */
+  .menu-section {
+    padding: 34px 20px 6px;
+    scroll-margin-top: 200px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-align: center;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-light), transparent);
+  }
+
+  /* ── MENU ITEM ── */
+  .menu-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .item-info { flex: 1; }
+  .item-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .item-desc {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2px;
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .item-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .item-price {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    white-space: nowrap;
+    min-width: 52px;
+    text-align: right;
+  }
+  .item-price.mkt {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .add-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: none;
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .add-btn:active { background: var(--gold); color: #fff; transform: scale(0.9); }
+
+  /* ── WINE SUB ── */
+  .wine-sub {
+    font-family: var(--serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin: 22px 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── FLOATING ORDER BUTTON ── */
+  .order-float {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: none;
+    filter: drop-shadow(0 6px 20px rgba(184,149,63,0.4));
+  }
+  .order-float.visible { display: block; }
+  .order-float-btn {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    border-radius: 40px;
+    padding: 14px 26px;
+    font-family: var(--sans);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+  }
+  .order-float-btn:active { transform: scale(0.97); }
+  .order-badge {
+    background: #fff;
+    color: var(--gold);
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* ── ORDER OVERLAY ── */
+  .order-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,22,0.5);
+    z-index: 300;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .order-overlay.open { opacity: 1; pointer-events: all; }
+
+  /* ── ORDER PANEL ── */
+  .order-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--white);
+    border-radius: 20px 20px 0 0;
+    z-index: 400;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.32,0.72,0,1);
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .order-panel.open { transform: translateY(0); }
+
+  .panel-handle {
+    width: 36px; height: 4px;
+    background: var(--cream-dark);
+    border-radius: 2px;
+    margin: 12px auto 0;
+    flex-shrink: 0;
+  }
+  .panel-header {
+    padding: 14px 20px 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .panel-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .panel-close {
+    background: none; border: none;
+    font-size: 1.2rem; color: var(--text-muted);
+    cursor: pointer; padding: 4px; line-height: 1;
+  }
+
+  /* Panel lang switcher */
+  .panel-lang-bar {
+    display: flex;
+    gap: 5px;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .panel-lang-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .panel-lang-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 0.63rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .panel-lang-btn.active {
+    background: var(--text);
+    border-color: var(--text);
+    color: #fff;
+  }
+
+  .panel-items {
+    overflow-y: auto;
+    flex: 1;
+    padding: 4px 20px;
+  }
+  .order-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    gap: 10px;
+  }
+  .order-item-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    flex: 1;
+    line-height: 1.3;
+  }
+  .order-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .qty-btn {
+    width: 27px; height: 27px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: none;
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .qty-btn:active { background: var(--cream-dark); }
+  .qty-num {
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 18px;
+    text-align: center;
+  }
+  .order-item-price {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    min-width: 52px;
+    text-align: right;
+  }
+
+  .panel-footer {
+    padding: 14px 20px 28px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .panel-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .total-label {
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .total-amount {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .clear-btn {
+    width: 100%;
+    background: none;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--sans);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .clear-btn:active { background: var(--cream-dark); }
+
+  .empty-msg {
+    text-align: center;
+    padding: 36px 20px;
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+  .panel-disclaimer {
+    margin: 0 20px 4px;
+    padding: 10px 14px;
+    background: rgba(184,149,63,0.08);
+    border-left: 3px solid var(--gold-light);
+    border-radius: 0 6px 6px 0;
+    flex-shrink: 0;
+  }
+  .panel-disclaimer p {
+    font-size: 0.61rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,22,0.6);
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .confirm-overlay.open { opacity: 1; pointer-events: all; }
+  .confirm-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 24px 20px;
+    max-width: 300px;
+    width: 100%;
+    text-align: center;
+  }
+  .confirm-icon { font-size: 2rem; margin-bottom: 10px; }
+  .confirm-title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .confirm-msg {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  .confirm-btns { display: flex; gap: 10px; }
+  .confirm-cancel {
+    flex: 1; padding: 12px;
+    border: 1.5px solid var(--border);
+    background: none; border-radius: 10px;
+    font-family: var(--sans); font-size: 0.72rem;
+    font-weight: 500; color: var(--text-muted); cursor: pointer;
+  }
+  .confirm-ok {
+    flex: 1; padding: 12px;
+    border: none; background: #c0392b;
+    border-radius: 10px; font-family: var(--sans);
+    font-size: 0.72rem; font-weight: 600;
+    color: #fff; cursor: pointer;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    padding: 30px 20px 10px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+  .footer-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.28em;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .footer-thanks {
+    font-family: var(--serif);
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-top: 14px;
+    margin-bottom: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-logo">YIANNI</div>
+  <div class="header-sub">RESTAURANT · KARDAMENA</div>
+  <div class="lang-bar">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('de')">DE</button>
+    <button class="lang-btn" onclick="setLang('it')">IT</button>
+    <button class="lang-btn" onclick="setLang('el')">ΕΛ</button>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner" id="catNav"></div>
+</nav>
+
+<!-- MENU -->
+<div class="content" id="menuContent"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">YIANNI</div>
+  <div class="footer-sub">Restaurant · Kardamena · Kos</div>
+  <div class="footer-thanks" id="footerThanks"></div>
+</div>
+
+<!-- FLOATING ORDER BUTTON -->
+<div class="order-float" id="orderFloat">
+  <button class="order-float-btn" onclick="openPanel()">
+    <span id="floatLabel">My Order</span>
+    <span class="order-badge" id="orderBadge">0</span>
+    <span id="floatTotal">€0.00</span>
+  </button>
+</div>
+
+<!-- OVERLAY -->
+<div class="order-overlay" id="orderOverlay" onclick="closePanel()"></div>
+
+<!-- ORDER PANEL -->
+<div class="order-panel" id="orderPanel">
+  <div class="panel-handle"></div>
+  <div class="panel-header">
+    <div class="panel-title" id="panelTitle">My Order</div>
+    <button class="panel-close" onclick="closePanel()">✕</button>
+  </div>
+  <!-- Panel language switcher -->
+  <div class="panel-lang-bar">
+    <span class="panel-lang-label" id="panelLangLabel">View in:</span>
+    <button class="panel-lang-btn active" onclick="setPanelLang('en')">EN</button>
+    <button class="panel-lang-btn" onclick="setPanelLang('de')">DE</button>
+    <button class="panel-lang-btn" onclick="setPanelLang('it')">IT</button>
+    <button class="panel-lang-btn" onclick="setPanelLang('el')">ΕΛ</button>
+  </div>
+  <div class="panel-disclaimer" id="panelDisclaimer">
+    <p id="disclaimerText">📋 This list is only to help you keep track of what you'd like to order. Please let your server know — this is not an online order.</p>
+  </div>
+  <div class="panel-items" id="panelItems"></div>
+  <div class="panel-footer">
+    <div class="panel-total">
+      <span class="total-label" id="totalLabel">Total</span>
+      <span class="total-amount" id="panelTotal">€0.00</span>
+    </div>
+    <button class="clear-btn" id="clearBtn" onclick="clearOrder()">Clear Order</button>
+  </div>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-icon">🗑️</div>
+    <div class="confirm-title" id="confirmTitle">Clear order?</div>
+    <div class="confirm-msg" id="confirmMsg">All items will be removed from your list.</div>
+    <div class="confirm-btns">
+      <button class="confirm-cancel" id="confirmCancel" onclick="closeConfirm()">Cancel</button>
+      <button class="confirm-ok" id="confirmOk" onclick="confirmClear()">Clear</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── TRANSLATIONS ──────────────────────────────────────────────────
+const T = {
+  en: {
+    cats: ['Couver','Soups','Salads','Appetizers','Pasta','Greek Kitchen','Chicken','Pork','From the Grill','Beef Fillets','Steaks','Fish & Seafood','Kids Menu','Wines','Beer','Spirits'],
+    floatLabel: 'My Order',
+    panelTitle: 'My Order',
+    totalLabel: 'Total',
+    clearBtn: 'Clear Order',
+    emptyMsg: 'Your order is empty',
+    panelLangLabel: 'View in:',
+    disclaimer: '📋 This list is only to help you keep track of what you\'d like to order. Please let your server know — this is not an online order.',
+    confirmTitle: 'Clear order?',
+    confirmMsg: 'All items will be removed from your list.',
+    confirmCancel: 'Cancel',
+    confirmOk: 'Clear',
+    mkt: 'mkt. price',
+    mktDesc: 'Per kilo — ask your server',
+    thanks: 'Thank you for dining with us',
+    wineHouse: 'House Wines', wineWhite: 'White Wines', wineRose: 'Rosé Wines', wineRed: 'Red Wines',
+    sections: { couver:'Couver', soups:'Soups', salads:'Salads', appetizers:'Appetizers', pasta:'Pasta', greek:'Greek Kitchen', chicken:'Chicken', pork:'Pork', grill:'From the Grill', fillets:'Beef Fillets', steaks:'Steaks', fish:'Fish & Seafood', kids:'Kids Menu', wines:'Wines', beer:'Beer', spirits:'Spirits & Liqueurs' }
+  },
+  de: {
+    cats: ['Couver','Suppen','Salate','Vorspeisen','Pasta','Griechische Küche','Hähnchen','Schwein','Vom Grill','Rinderfilets','Steaks','Fisch & Meeresfrüchte','Kindermenu','Weine','Bier','Spirituosen'],
+    floatLabel: 'Meine Bestellung',
+    panelTitle: 'Meine Bestellung',
+    totalLabel: 'Gesamt',
+    clearBtn: 'Bestellung löschen',
+    emptyMsg: 'Ihre Bestellung ist leer',
+    panelLangLabel: 'Anzeigen in:',
+    disclaimer: '📋 Diese Liste dient nur zur Orientierung. Bitte teilen Sie Ihre Bestellung dem Kellner mit — dies ist keine Online-Bestellung.',
+    confirmTitle: 'Bestellung löschen?',
+    confirmMsg: 'Alle Artikel werden aus Ihrer Liste entfernt.',
+    confirmCancel: 'Abbrechen',
+    confirmOk: 'Löschen',
+    mkt: 'Marktpreis',
+    mktDesc: 'Pro Kilo — fragen Sie Ihren Kellner',
+    thanks: 'Vielen Dank für Ihren Besuch',
+    wineHouse: 'Hausweine', wineWhite: 'Weißweine', wineRose: 'Roséweine', wineRed: 'Rotweine',
+    sections: { couver:'Couver', soups:'Suppen', salads:'Salate', appetizers:'Vorspeisen', pasta:'Pasta', greek:'Griechische Küche', chicken:'Hähnchen', pork:'Schweinefleisch', grill:'Vom Grill', fillets:'Rinderfilets', steaks:'Steaks', fish:'Fisch & Meeresfrüchte', kids:'Kindermenu', wines:'Weine', beer:'Bier', spirits:'Spirituosen & Liköre' }
+  },
+  it: {
+    cats: ['Coperto','Zuppe','Insalate','Antipasti','Pasta','Cucina Greca','Pollo','Maiale','Dalla Griglia','Filetti di Manzo','Bistecche','Pesce & Frutti di Mare','Menu Bambini','Vini','Birra','Alcolici'],
+    floatLabel: 'Il mio ordine',
+    panelTitle: 'Il mio ordine',
+    totalLabel: 'Totale',
+    clearBtn: 'Svuota ordine',
+    emptyMsg: 'Il tuo ordine è vuoto',
+    panelLangLabel: 'Visualizza in:',
+    disclaimer: '📋 Questo elenco è solo per aiutarti a ricordare cosa vuoi ordinare. Comunica il tuo ordine al cameriere — non è un ordine online.',
+    confirmTitle: 'Svuotare l\'ordine?',
+    confirmMsg: 'Tutti gli articoli verranno rimossi dalla lista.',
+    confirmCancel: 'Annulla',
+    confirmOk: 'Svuota',
+    mkt: 'Prezzo di mercato',
+    mktDesc: 'Al chilo — chiedi al cameriere',
+    thanks: 'Grazie per aver cenato con noi',
+    wineHouse: 'Vini della Casa', wineWhite: 'Vini Bianchi', wineRose: 'Vini Rosé', wineRed: 'Vini Rossi',
+    sections: { couver:'Coperto', soups:'Zuppe', salads:'Insalate', appetizers:'Antipasti', pasta:'Pasta', greek:'Cucina Greca', chicken:'Pollo', pork:'Maiale', grill:'Dalla Griglia', fillets:'Filetti di Manzo', steaks:'Bistecche', fish:'Pesce & Frutti di Mare', kids:'Menu Bambini', wines:'Vini', beer:'Birra', spirits:'Alcolici & Liquori' }
+  },
+  el: {
+    cats: ['Κουβέρ','Σούπες','Σαλάτες','Ορεκτικά','Ζυμαρικά','Ελληνική Κουζίνα','Κοτόπουλο','Χοιρινό','Από τη Σχάρα','Φιλέτα Μοσχαριού','Μπριζόλες','Ψάρι & Θαλασσινά','Παιδικό Μενού','Κρασιά','Μπύρα','Ποτά'],
+    floatLabel: 'Η παραγγελία μου',
+    panelTitle: 'Η παραγγελία μου',
+    totalLabel: 'Σύνολο',
+    clearBtn: 'Καθαρισμός',
+    emptyMsg: 'Η παραγγελία είναι κενή',
+    panelLangLabel: 'Εμφάνιση σε:',
+    disclaimer: '📋 Αυτή η λίστα είναι μόνο για διευκόλυνσή σας. Παρακαλούμε ενημερώστε τον σερβιτόρο σας — δεν πρόκειται για online παραγγελία.',
+    confirmTitle: 'Καθαρισμός παραγγελίας;',
+    confirmMsg: 'Όλα τα προϊόντα θα αφαιρεθούν από τη λίστα σας.',
+    confirmCancel: 'Άκυρο',
+    confirmOk: 'Καθαρισμός',
+    mkt: 'Τιμή αγοράς',
+    mktDesc: 'Ανά κιλό — ρωτήστε τον σερβιτόρο',
+    thanks: 'Σας ευχαριστούμε που μας επισκεφθήκατε',
+    wineHouse: 'Χύμα Κρασιά', wineWhite: 'Λευκά Κρασιά', wineRose: 'Ροζέ Κρασιά', wineRed: 'Κόκκινα Κρασιά',
+    sections: { couver:'Κουβέρ', soups:'Σούπες', salads:'Σαλάτες', appetizers:'Ορεκτικά', pasta:'Ζυμαρικά', greek:'Ελληνική Κουζίνα', chicken:'Κοτόπουλο', pork:'Χοιρινό', grill:'Από τη Σχάρα', fillets:'Φιλέτα Μοσχαριού', steaks:'Μπριζόλες', fish:'Ψάρι & Θαλασσινά', kids:'Παιδικό Μενού', wines:'Κρασιά', beer:'Μπύρα', spirits:'Ποτά & Λικέρ' }
+  }
+};
+
+// ── MENU DATA ─────────────────────────────────────────────────────
+const MENU = [
+  { id:'couver', items:[
+    {id:'c1', en:'Bread & Butter', de:'Brot & Butter', it:'Pane & Burro', el:'Ψωμί & Βούτυρο', price:2.00},
+    {id:'c2', en:'Garlic Bread', de:'Knoblauchbrot', it:"Pane all'aglio", el:'Ψωμί Σκόρδου', price:3.00},
+    {id:'c3', en:'Garlic Bread with Cheese', de:'Knoblauchbrot mit Käse', it:'Pane aglio e formaggio', el:'Ψωμί Σκόρδου με Τυρί', price:3.50},
+    {id:'c4', en:'Pita Bread', de:'Pitabrot', it:'Pane Pita', el:'Πίτα', price:3.00}
+  ]},
+  { id:'soups', items:[
+    {id:'s1', en:'Tomato Soup', de:'Tomatensuppe', it:'Zuppa di Pomodoro', el:'Σούπα Τομάτας', price:6.00},
+    {id:'s2', en:'Onion Soup', de:'Zwiebelsuppe', it:'Zuppa di Cipolle', el:'Κρεμμυδόσουπα', price:7.00}
+  ]},
+  { id:'salads', items:[
+    {id:'sa1', en:'Greek Salad', de:'Griechischer Salat', it:'Insalata Greca', el:'Χωριάτικη Σαλάτα', desc_en:'Tomatoes, cucumber, olives, onion and feta cheese', desc_de:'Tomaten, Gurke, Oliven, Zwiebeln und Feta', desc_it:'Pomodori, cetriolo, olive, cipolla e feta', desc_el:'Ντομάτες, αγγούρι, ελιές, κρεμμύδι και φέτα', price:8.50},
+    {id:'sa2', en:'Green Salad', de:'Grüner Salat', it:'Insalata Verde', el:'Πράσινη Σαλάτα', desc_en:'Lettuce, cucumber, pepper, onion', desc_de:'Salat, Gurke, Paprika, Zwiebeln', desc_it:'Lattuga, cetriolo, peperone, cipolla', desc_el:'Μαρούλι, αγγούρι, πιπεριά, κρεμμύδι', price:7.00},
+    {id:'sa3', en:'Yianni Salad', de:'Yianni Salat', it:'Insalata Yianni', el:'Σαλάτα Γιάννη', desc_en:'Mixed greens, cranberries, orange dressing, nuts, prosciutto', desc_de:'Gemischte Blätter, Cranberries, Orangendressing, Nüsse, Prosciutto', desc_it:'Verdure miste, mirtilli rossi, condimento arancia, noci, prosciutto', desc_el:'Μεικτά χόρτα, κράνμπερι, vinaigrette πορτοκαλιού, ξηροί καρποί, προσούτο', price:10.50},
+    {id:'sa4', en:"Caesar's Salad", de:'Caesar Salat', it:'Caesar Salad', el:'Σαλάτα Caesar', desc_en:'Iceberg, lettuce, chicken, bacon, parmesan, croutons and Caesar dressing', desc_de:'Eisberg, Salat, Hähnchen, Speck, Parmesan, Croutons, Caesar-Dressing', desc_it:'Iceberg, lattuga, pollo, bacon, parmigiano, crostini e salsa Caesar', desc_el:'Iceberg, μαρούλι, κοτόπουλο, μπέικον, παρμεζάνα, κρουτόν, σος Caesar', price:10.00},
+    {id:'sa5', en:'Rocca · Spinach · Parmesan', de:'Rucola · Spinat · Parmesan', it:'Rucola · Spinaci · Parmigiano', el:'Ρόκα · Σπανάκι · Παρμεζάνα', price:9.50}
+  ]},
+  { id:'appetizers', items:[
+    {id:'ap1', en:'Tzatziki', de:'Tzatziki', it:'Tzatziki', el:'Τζατζίκι', desc_en:'Greek yogurt, cucumber, garlic and fresh dill', desc_de:'Griechischer Joghurt, Gurke, Knoblauch und frischer Dill', desc_it:'Yogurt greco, cetriolo, aglio e aneto fresco', desc_el:'Ελληνικό γιαούρτι, αγγούρι, σκόρδο και φρέσκο άνηθο', price:5.00},
+    {id:'ap2', en:'Hummus', de:'Hummus', it:'Hummus', el:'Χούμους', desc_en:'Creamy chickpea dip with olive oil and paprika', desc_de:'Cremiger Kichererbsendip mit Olivenöl und Paprika', desc_it:"Crema di ceci con olio d'oliva e paprika", desc_el:'Κρεμώδης πολτός ρεβυθιών με ελαιόλαδο και πάπρικα', price:5.00},
+    {id:'ap3', en:'Spicy Cheese Salad', de:'Scharfer Käsesalat', it:'Insalata di formaggio piccante', el:'Τυροσαλάτα', desc_en:'Whipped feta with hot peppers and olive oil', desc_de:'Aufgeschlagener Feta mit scharfen Paprika und Olivenöl', desc_it:"Feta montata con peperoncini e olio d'oliva", desc_el:'Φέτα με καυτερές πιπεριές και ελαιόλαδο', price:5.00},
+    {id:'ap4', en:'Saganaki Cheese', de:'Saganaki Käse', it:'Formaggio Saganaki', el:'Σαγανάκι', desc_en:'Pan-fried cheese, flambéed and served with lemon', desc_de:'Gebratener Käse, flambiert mit Zitrone', desc_it:'Formaggio fritto in padella, flambato con limone', desc_el:'Τηγανητό τυρί, φλαμπέ με λεμόνι', price:6.00},
+    {id:'ap5', en:'Cheese Croquettes', de:'Käsekroketten', it:'Crocchette di formaggio', el:'Κροκέτες Τυριού', desc_en:'Crispy fried croquettes with a melted cheese filling', desc_de:'Knusprige Kroketten mit geschmolzenem Käse', desc_it:'Crocchette croccanti con ripieno di formaggio fuso', desc_el:'Τραγανές κροκέτες με λιωμένο τυρί', price:7.50},
+    {id:'ap6', en:'Grilled Haloumi', de:'Gegrillter Halloumi', it:'Haloumi alla Griglia', el:'Χαλούμι Σχάρας', desc_en:'Cypriot haloumi cheese, grilled until golden', desc_de:'Zypriotischer Halloumi, goldbraun gegrillt', desc_it:'Formaggio haloumi cipriota, grigliato fino a doratura', desc_el:'Κυπριακό χαλούμι ψητό στη σχάρα', price:7.00},
+    {id:'ap7', en:'Pastry Crust with Feta & Honey', de:'Blätterteig mit Feta & Honig', it:'Sfoglia con Feta & Miele', el:'Κριτσίνια Φέτας & Μελιού', desc_en:'Crispy filo pastry filled with feta, drizzled with honey', desc_de:'Knuspriger Filoteig mit Feta und Honig', desc_it:'Pasta filo croccante ripiena di feta con miele', desc_el:'Τραγανό φύλλο με φέτα και μέλι', price:8.00},
+    {id:'ap8', en:'Fried Eggplant', de:'Gebratene Aubergine', it:'Melanzane Fritte', el:'Τηγανητή Μελιτζάνα', desc_en:'Sliced eggplant, lightly battered and fried', desc_de:'Auberginenscheiben, leicht paniert und frittiert', desc_it:'Melanzane a fette, leggermente impanate e fritte', desc_el:'Φέτες μελιτζάνας ελαφρά παναρισμένες', price:8.00},
+    {id:'ap9', en:'Fried Zucchini', de:'Gebratene Zucchini', it:'Zucchine Fritte', el:'Κολοκυθάκια Τηγανητά', desc_en:'Sliced zucchini, lightly battered and fried', desc_de:'Zucchinischeiben, leicht paniert und frittiert', desc_it:'Zucchine a fette, leggermente impanate e fritte', desc_el:'Φέτες κολοκυθιού ελαφρά παναρισμένες', price:8.00},
+    {id:'ap10', en:'Pleurotus Mushrooms', de:'Pleurotus Pilze', it:'Funghi Pleurotus', el:'Μανιτάρια Πλευρώτος', desc_en:'Oyster mushrooms, grilled with garlic and herbs', desc_de:'Austernpilze, gegrillt mit Knoblauch und Kräutern', desc_it:'Funghi ostrica, grigliati con aglio ed erbe', desc_el:'Μανιτάρια στρείδι ψητά με σκόρδο και μυρωδικά', price:9.00},
+    {id:'ap11', en:'Grilled Vegetables', de:'Gegrilltes Gemüse', it:'Verdure alla Griglia', el:'Λαχανικά Σχάρας', desc_en:'Seasonal vegetables grilled with olive oil and herbs', desc_de:'Saisongemüse mit Olivenöl und Kräutern gegrillt', desc_it:"Verdure di stagione grigliate con olio d'oliva ed erbe", desc_el:'Εποχιακά λαχανικά ψητά με ελαιόλαδο και μυρωδικά', price:9.50},
+    {id:'ap12', en:'Mushrooms à la Crème', de:'Pilze à la Crème', it:'Funghi à la Crème', el:'Μανιτάρια Κρέμας', desc_en:'Sautéed mushrooms in a rich cream sauce', desc_de:'Sautierte Pilze in Sahnesauce', desc_it:'Funghi saltati in salsa di panna', desc_el:'Σοταρισμένα μανιτάρια σε κρεμώδη σάλτσα', price:8.50},
+    {id:'ap13', en:'Meatballs', de:'Fleischbällchen', it:'Polpette', el:'Κεφτεδάκια', desc_en:'Pan-fried meatballs served with tzatziki', desc_de:'Gebratene Fleischbällchen mit Tzatziki', desc_it:'Polpette fritte con tzatziki', desc_el:'Τηγανητά κεφτεδάκια με τζατζίκι', price:7.50},
+    {id:'ap14', en:'Mushrooms with Garlic, Bacon & Cream', de:'Pilze mit Knoblauch, Speck & Sahne', it:'Funghi con Aglio, Pancetta & Panna', el:'Μανιτάρια με Σκόρδο, Μπέικον & Κρέμα', desc_en:'Pan-fried mushrooms with crispy bacon, garlic and cream', desc_de:'Gebratene Pilze mit Speck, Knoblauch und Sahne', desc_it:'Funghi fritti con pancetta croccante, aglio e panna', desc_el:'Τηγανητά μανιτάρια με μπέικον, σκόρδο και κρέμα', price:9.50},
+    {id:'ap15', en:'Smoked Salmon', de:'Geräucherter Lachs', it:'Salmone Affumicato', el:'Σολωμός Καπνιστός', desc_en:'Norwegian smoked salmon served with cocktail sauce', desc_de:'Norwegischer Räucherlachs mit Cocktailsauce', desc_it:'Salmone norvegese affumicato con salsa cocktail', desc_el:'Νορβηγικός καπνιστός σολωμός με σος κοκτέιλ', price:12.00},
+    {id:'ap16', en:'Shrimp Cocktail', de:'Garnelen Cocktail', it:'Cocktail di Gamberi', el:'Κοκτέιλ Γαρίδων', desc_en:'Chilled shrimps served with cocktail sauce', desc_de:'Gekühlte Garnelen mit Cocktailsauce', desc_it:'Gamberi freddi con salsa cocktail', desc_el:'Παγωμένες γαρίδες με σος κοκτέιλ', price:8.50},
+    {id:'ap17', en:'Shrimp Saganaki', de:'Garnelen Saganaki', it:'Gamberi Saganaki', el:'Γαρίδες Σαγανάκι', desc_en:'Shrimps baked in tomato sauce with feta cheese', desc_de:'Garnelen in Tomatensauce mit Feta gebacken', desc_it:'Gamberi al forno in salsa di pomodoro con feta', desc_el:'Γαρίδες στο φούρνο με σάλτσα ντομάτας και φέτα', price:13.50},
+    {id:'ap18', en:'Prawns with Garlic', de:'Garnelen mit Knoblauch', it:"Gamberoni all'Aglio", el:'Γαρίδες με Σκόρδο', desc_en:'Prawns sautéed in butter, garlic, white wine and cream', desc_de:'Garnelen in Butter, Knoblauch, Weißwein und Sahne', desc_it:'Gamberoni saltati in burro, aglio, vino bianco e panna', desc_el:'Γαρίδες με βούτυρο, σκόρδο, λευκό κρασί και κρέμα', price:14.50},
+    {id:'ap19', en:'Octopus in Vinegar', de:'Oktopus in Essig', it:"Polpo all'Aceto", el:'Χταπόδι Ξιδάτο', desc_en:'Tender octopus marinated in vinegar, olive oil and herbs', desc_de:'Zartes Oktopus in Essig, Olivenöl und Kräutern mariniert', desc_it:"Polpo tenero marinato in aceto, olio d'oliva ed erbe", desc_el:'Τρυφερό χταπόδι σε ξίδι, ελαιόλαδο και μυρωδικά', price:13.00}
+  ]},
+  { id:'pasta', items:[
+    {id:'pa1', en:'Spaghetti Aglio e Olio', de:'Spaghetti Aglio e Olio', it:'Spaghetti Aglio e Olio', el:'Σπαγγέτι Αλιό ε Όλιο', desc_en:'Spaghetti with garlic and olive oil', desc_de:'Spaghetti mit Knoblauch und Olivenöl', desc_it:"Spaghetti con aglio e olio d'oliva", desc_el:'Σπαγγέτι με σκόρδο και ελαιόλαδο', price:11.00},
+    {id:'pa2', en:'Al Pomodoro Napolitan', de:'Al Pomodoro Napoletan', it:'Al Pomodoro Napoletano', el:'Αλ Ποτοντόρο Ναπολιτέν', desc_en:'Classic Neapolitan tomato sauce with fresh basil', desc_de:'Klassische Tomatensauce mit frischem Basilikum', desc_it:'Classica salsa napoletana con basilico fresco', desc_el:'Κλασική σάλτσα ντομάτας με φρέσκο βασιλικό', price:10.00},
+    {id:'pa3', en:'Vegetable Spaghetti', de:'Gemüse Spaghetti', it:'Spaghetti alle Verdure', el:'Σπαγγέτι Λαχανικών', desc_en:'Tomato sauce with a mix of fresh vegetables', desc_de:'Tomatensauce mit frischem Gemüse', desc_it:'Salsa di pomodoro con verdure fresche', desc_el:'Σάλτσα ντομάτας με φρέσκα λαχανικά', price:11.50},
+    {id:'pa4', en:'Bolognese', de:'Bolognese', it:'Bolognese', el:'Μπολονέζε', desc_en:'Slow-cooked beef ragù, served with spaghetti', desc_de:'Langsam gekochtes Rinder-Ragù mit Spaghetti', desc_it:'Ragù di manzo a cottura lenta con spaghetti', desc_el:'Αργόβραστο ragù μοσχαριού με σπαγγέτι', price:10.00},
+    {id:'pa5', en:'Carbonara', de:'Carbonara', it:'Carbonara', el:'Καρμπονάρα', desc_en:'Cream, ham and bacon', desc_de:'Sahne, Schinken und Speck', desc_it:'Panna, prosciutto e pancetta', desc_el:'Κρέμα, ζαμπόν και μπέικον', price:12.00},
+    {id:'pa6', en:'Penne Polo al Vodka', de:'Penne Polo al Vodka', it:'Penne Polo al Vodka', el:'Πένες Πόλο αλ Βότκα', desc_en:'Chicken, creamy vodka tomato sauce', desc_de:'Hähnchen, cremige Vodka-Tomatensauce', desc_it:'Pollo, salsa cremosa di pomodoro alla vodka', desc_el:'Κοτόπουλο, κρεμώδης σάλτσα ντομάτας με βότκα', price:13.00},
+    {id:'pa7', en:'Papardelle with Salmon', de:'Papardelle mit Lachs', it:'Pappardelle al Salmone', el:'Παπαρδέλες με Σολωμό', desc_en:'Fresh salmon, cream and tomato', desc_de:'Frischer Lachs, Sahne und Tomate', desc_it:'Salmone fresco, panna e pomodoro', desc_el:'Φρέσκος σολωμός, κρέμα και ντομάτα', price:18.00},
+    {id:'pa8', en:'Papardelle with Prawns', de:'Papardelle mit Garnelen', it:'Pappardelle ai Gamberoni', el:'Παπαρδέλες με Γαρίδες', desc_en:'Prawns, white wine, cream and garlic', desc_de:'Garnelen, Weißwein, Sahne und Knoblauch', desc_it:'Gamberoni, vino bianco, panna e aglio', desc_el:'Γαρίδες, λευκό κρασί, κρέμα και σκόρδο', price:19.00},
+    {id:'pa9', en:'Frutti di Mare', de:'Frutti di Mare', it:'Frutti di Mare', el:'Φρούτι ντι Μάρε', desc_en:'Mixed seafood, fresh tomato sauce, wine and herbs', desc_de:'Gemischte Meeresfrüchte, Tomatensauce, Wein und Kräuter', desc_it:'Frutti di mare misti, salsa di pomodoro, vino ed erbe', desc_el:'Ανάμεικτα θαλασσινά, σάλτσα ντομάτας, κρασί και μυρωδικά', price:18.50},
+    {id:'pa10', en:'Litofi with Prawns', de:'Litofi mit Garnelen', it:'Litofi ai Gamberoni', el:'Λιτόφι με Γαρίδες', desc_en:'Conchiglie pasta, prawns, fresh tomato and cream', desc_de:'Conchiglie Pasta, Garnelen, frische Tomate und Sahne', desc_it:'Pasta conchiglie, gamberoni, pomodoro fresco e panna', desc_el:'Ζυμαρικά κοχύλια, γαρίδες, φρέσκια ντομάτα και κρέμα', price:19.00}
+  ]},
+  { id:'greek', items:[
+    {id:'gr1', en:'Moussaka', de:'Moussaka', it:'Moussaka', el:'Μουσακάς', desc_en:'Layers of minced meat, eggplant and béchamel sauce', desc_de:'Schichten von Hackfleisch, Aubergine und Béchamelsoße', desc_it:'Strati di carne macinata, melanzane e besciamella', desc_el:'Στρώσεις από κιμά, μελιτζάνα και μπεσαμέλ', price:13.00},
+    {id:'gr2', en:'Stifado', de:'Stifado', it:'Stifado', el:'Στιφάδο', desc_en:'Slow-braised beef with pearl onions and red wine', desc_de:'Langsam geschmortes Rindfleisch mit Perlzwiebeln und Rotwein', desc_it:'Manzo brasato con cipolline e vino rosso', desc_el:'Αργόβραστο μοσχάρι με κρεμμυδάκια και κόκκινο κρασί', price:14.00},
+    {id:'gr3', en:'Beef in Tomato Sauce', de:'Rindfleisch in Tomatensauce', it:'Manzo in Salsa di Pomodoro', el:'Μοσχάρι Κοκκινιστό', desc_en:'Tender beef in a rich homemade tomato sauce', desc_de:'Zartes Rindfleisch in hausgemachter Tomatensauce', desc_it:'Manzo tenero in ricca salsa di pomodoro casalinga', desc_el:'Τρυφερό μοσχάρι σε πλούσια σπιτική σάλτσα ντομάτας', price:13.50},
+    {id:'gr4', en:'Soutzoukakia', de:'Soutzoukakia', it:'Soutzoukakia', el:'Σουτζουκάκια', desc_en:'Spiced meatballs in a rich tomato and cumin sauce', desc_de:'Gewürzte Fleischbällchen in Tomaten-Kümmel-Sauce', desc_it:'Polpette speziate in salsa di pomodoro e cumino', desc_el:'Μπιφτέκια με κύμινο σε σάλτσα ντομάτας', price:13.00},
+    {id:'gr5', en:'Giouvetsi', de:'Giouvetsi', it:'Giouvetsi', el:'Γιουβέτσι', desc_en:'Slow-cooked beef with orzo pasta in tomato sauce', desc_de:'Rindfleisch mit Kritharaki in Tomatensauce', desc_it:'Manzo con pasta orzo in salsa di pomodoro', desc_el:'Αργόβραστο μοσχάρι με κριθαράκι στη σάλτσα ντομάτας', price:14.00},
+    {id:'gr6', en:'Traditional Stuffed Lamb', de:'Traditionell gefülltes Lamm', it:'Agnello Ripieno Tradizionale', el:'Παραδοσιακό Αρνί Γεμιστό', desc_en:'Slow-roasted lamb stuffed with kefalotyri cheese, vegetables and potatoes', desc_de:'Langsam gebratenes Lamm mit Kefalotiri-Käse, Gemüse und Kartoffeln', desc_it:'Agnello arrosto ripieno di kefalotyri, verdure e patate', desc_el:'Αργόψητο αρνί γεμιστό με κεφαλοτύρι, λαχανικά και πατάτες', price:17.50}
+  ]},
+  { id:'chicken', items:[
+    {id:'ch1', en:'Chicken Souvlaki', de:'Hähnchen Souvlaki', it:'Souvlaki di Pollo', el:'Σουβλάκι Κοτόπουλο', desc_en:'Marinated chicken skewer on grill', desc_de:'Marinierter Hähnchenspiess vom Grill', desc_it:'Spiedino di pollo marinato alla griglia', desc_el:'Σουβλάκι κοτόπουλο στη σχάρα', price:13.50},
+    {id:'ch2', en:'Chicken Schnitzel', de:'Hähnchenschnitzel', it:'Cotoletta di Pollo', el:'Σνίτσελ Κοτόπουλο', desc_en:'Breaded chicken breast, pan-fried until golden', desc_de:'Panierte Hähnchenbrust, goldbraun gebraten', desc_it:'Petto di pollo impanato, fritto fino a doratura', desc_el:'Παναρισμένο στήθος κοτόπουλου, τηγανητό', price:13.50},
+    {id:'ch3', en:'Grilled Chicken', de:'Gegrilltes Hähnchen', it:'Pollo alla Griglia', el:'Κοτόπουλο Σχάρας', desc_en:'Chicken breast, marinated and grilled', desc_de:'Hähnchenbrust, mariniert und gegrillt', desc_it:'Petto di pollo marinato e grigliato', desc_el:'Στήθος κοτόπουλου μαριναρισμένο στη σχάρα', price:12.00},
+    {id:'ch4', en:'Chicken à la Crème', de:'Hähnchen à la Crème', it:'Pollo à la Crème', el:'Κοτόπουλο Κρέμας', desc_en:'Chicken breast in a velvety cream sauce', desc_de:'Hähnchenbrust in samtiger Sahnesauce', desc_it:'Petto di pollo in vellutata salsa di panna', desc_el:'Στήθος κοτόπουλου σε βελούδινη κρεμώδη σάλτσα', price:14.00},
+    {id:'ch5', en:'Chicken with Pepper Sauce', de:'Hähnchen mit Pfeffersauce', it:'Pollo al Pepe Verde', el:'Κοτόπουλο Πιπεριάς', desc_en:'Grilled chicken breast with a rich green pepper sauce', desc_de:'Gegrillte Hähnchenbrust mit grüner Pfeffersauce', desc_it:'Petto di pollo grigliato con salsa al pepe verde', desc_el:'Ψητό στήθος κοτόπουλου με σάλτσα πράσινου πιπεριού', price:14.00},
+    {id:'ch6', en:'Chicken with Garlic Sauce', de:'Hähnchen mit Knoblauchsauce', it:"Pollo all'Aglio", el:'Κοτόπουλο Σκορδάτο', desc_en:'Grilled chicken breast with roasted garlic cream sauce', desc_de:'Gegrillte Hähnchenbrust mit Knoblauchsahnesauce', desc_it:"Petto di pollo grigliato con salsa cremosa all'aglio", desc_el:'Ψητό στήθος κοτόπουλου με κρεμώδη σάλτσα σκόρδου', price:14.00}
+  ]},
+  { id:'pork', items:[
+    {id:'po1', en:'Pork Souvlaki', de:'Schwein Souvlaki', it:'Souvlaki di Maiale', el:'Σουβλάκι Χοιρινό', desc_en:'Marinated pork skewer on grill', desc_de:'Marinierter Schweinespieß vom Grill', desc_it:'Spiedino di maiale marinato alla griglia', desc_el:'Σουβλάκι χοιρινό στη σχάρα', price:13.50},
+    {id:'po2', en:'Pork Chop — Tomahawk', de:'Schweinekotelett — Tomahawk', it:'Braciola di Maiale — Tomahawk', el:'Μπριζόλα Χοιρινή — Tomahawk', desc_en:'Bone-in pork chop, grilled to perfection', desc_de:'Schweinekotelett am Knochen, perfekt gegrillt', desc_it:'Braciola di maiale con osso, grigliata alla perfezione', desc_el:'Χοιρινή μπριζόλα με κόκαλο, τέλεια ψητή', price:16.50},
+    {id:'po3', en:"Pork Chops 'Pancetta'", de:"Schweinekoteletts 'Pancetta'", it:"Costolette 'Pancetta'", el:'Παντσέτα Χοιρινή', desc_en:'Thin-cut pork belly chops', desc_de:'Dünn geschnittene Schweinebauchkoteletts', desc_it:'Braciole di pancia di maiale tagliate sottili', desc_el:'Λεπτοκομμένες μπριζόλες χοιρινής κοιλιάς', price:13.00},
+    {id:'po4', en:'Grilled Pork Tenderloin', de:'Gegrilltes Schweinelendchen', it:'Filetto di Maiale alla Griglia', el:'Φιλέτο Χοιρινό Σχάρας', desc_en:'Tender pork fillet, grilled and served plain', desc_de:'Zartes Schweinefilet, gegrillt', desc_it:'Filetto di maiale tenero, grigliato', desc_el:'Τρυφερό φιλέτο χοιρινού ψητό στη σχάρα', price:15.00},
+    {id:'po5', en:'Pork Tenderloin with Apple Sauce', de:'Schweinelendchen mit Apfelsauce', it:'Filetto di Maiale con Salsa di Mele', el:'Φιλέτο Χοιρινό με Σάλτσα Μήλου', desc_en:'Pork fillet with a sweet and tangy apple sauce', desc_de:'Schweinefilet mit süß-herber Apfelsauce', desc_it:'Filetto di maiale con salsa di mele', desc_el:'Φιλέτο χοιρινού με γλυκόξινη σάλτσα μήλου', price:17.50},
+    {id:'po6', en:'Pork Tenderloin with Pepper Sauce', de:'Schweinelendchen mit Pfeffersauce', it:'Filetto di Maiale al Pepe Verde', el:'Φιλέτο Χοιρινό Πιπεριάς', desc_en:'Pork fillet with a rich green pepper sauce', desc_de:'Schweinefilet mit grüner Pfeffersauce', desc_it:'Filetto di maiale con salsa al pepe verde', desc_el:'Φιλέτο χοιρινού με σάλτσα πράσινου πιπεριού', price:17.50},
+    {id:'po7', en:'Pork Tenderloin with Madeira Sauce', de:'Schweinelendchen mit Madeirasauce', it:'Filetto di Maiale alla Madeira', el:'Φιλέτο Χοιρινό Μαδέιρα', desc_en:'Pork fillet with a classic Madeira wine sauce', desc_de:'Schweinefilet mit Madeirawein-Sauce', desc_it:'Filetto di maiale con salsa al vino Madeira', desc_el:'Φιλέτο χοιρινού με σάλτσα κρασιού Madeira', price:18.00}
+  ]},
+  { id:'grill', items:[
+    {id:'fg1', en:'Grilled Burger', de:'Gegrillter Burger', it:'Burger alla Griglia', el:'Μπέργκερ Σχάρας', price:13.00},
+    {id:'fg2', en:'Lamb Chops', de:'Lammkoteletts', it:'Costolette di Agnello', el:'Παϊδάκια Αρνιού', price:17.00},
+    {id:'fg3', en:'Large Beef Steak', de:'Großes Rindersteak', it:'Grande Bistecca di Manzo', el:'Μεγάλη Μπριζόλα', price:28.00},
+    {id:'fg4', en:'Mix Grill', de:'Mix Grill', it:'Mix Grill', el:'Mix Grill', desc_en:'Chicken fillet, burger, pancetta, sausage and lamb chop', desc_de:'Hähnchenfilet, Burger, Pancetta, Wurst und Lammkotelett', desc_it:'Filetto di pollo, burger, pancetta, salsiccia e costoletta agnello', desc_el:'Φιλέτο κοτόπουλου, μπέργκερ, παντσέτα, λουκάνικο και παϊδάκι', price:18.00}
+  ]},
+  { id:'fillets', items:[
+    {id:'bf1', en:'Grilled Fillet', de:'Gegrilltes Filet', it:'Filetto alla Griglia', el:'Φιλέτο Σχάρας', desc_en:'Prime beef fillet, grilled to your liking', desc_de:'Erstklassiges Rinderfilet, nach Wunsch gegrillt', desc_it:'Filetto di manzo pregiato, grigliato a piacere', desc_el:'Εκλεκτό φιλέτο μοσχαριού, ψητό κατά βούληση', price:27.50},
+    {id:'bf2', en:'Fillet with Pepper Sauce', de:'Filet mit Pfeffersauce', it:'Filetto al Pepe Verde', el:'Φιλέτο Πιπεριάς', desc_en:'Beef fillet with a classic green pepper sauce', desc_de:'Rinderfilet mit grüner Pfeffersauce', desc_it:'Filetto di manzo con salsa al pepe verde', desc_el:'Φιλέτο μοσχαριού με σάλτσα πράσινου πιπεριού', price:29.50},
+    {id:'bf3', en:'Fillet with Madeira Sauce', de:'Filet mit Madeirasauce', it:'Filetto alla Madeira', el:'Φιλέτο Μαδέιρα', desc_en:'Beef fillet with a rich Madeira wine reduction', desc_de:'Rinderfilet mit Madeirawein-Reduktion', desc_it:'Filetto di manzo con riduzione di vino Madeira', desc_el:'Φιλέτο μοσχαριού με μείωση κρασιού Madeira', price:29.50},
+    {id:'bf4', en:'Fillet à la Crème', de:'Filet à la Crème', it:'Filetto à la Crème', el:'Φιλέτο Κρέμας', desc_en:'Beef fillet in a smooth cream and mushroom sauce', desc_de:'Rinderfilet in Sahne-Pilz-Sauce', desc_it:'Filetto di manzo in salsa di panna e funghi', desc_el:'Φιλέτο μοσχαριού σε κρεμώδη σάλτσα μανιταριών', price:29.50},
+    {id:'bf5', en:'Fillet Stroganoff', de:'Filet Stroganoff', it:'Filetto Stroganoff', el:'Φιλέτο Στρογκανόφ', desc_en:'Beef fillet strips in a creamy mushroom and onion sauce', desc_de:'Rinderfiletstreifen in Pilz-Zwiebel-Sahnesauce', desc_it:'Striscioline di filetto in salsa cremosa di funghi e cipolla', desc_el:'Λωρίδες φιλέτου σε κρεμώδη σάλτσα μανιταριών και κρεμμυδιού', price:29.50},
+    {id:'bf6', en:'Yianni Fillet', de:'Yianni Filet', it:'Filetto Yianni', el:'Φιλέτο Γιάννη', desc_en:'Beef fillet with mustard, cream, honey and fresh herbs', desc_de:'Rinderfilet mit Senf, Sahne, Honig und frischen Kräutern', desc_it:'Filetto di manzo con senape, panna, miele ed erbe fresche', desc_el:'Φιλέτο μοσχαριού με μουστάρδα, κρέμα, μέλι και φρέσκα βότανα', price:29.50},
+    {id:'bf7', en:'Châteaubriand for 2', de:'Châteaubriand für 2', it:'Châteaubriand per 2', el:'Σατωμπριάν για 2', desc_en:'Premium beef tenderloin', desc_de:'Premium Rinderfilet', desc_it:'Filetto di manzo pregiato', desc_el:'Εκλεκτό φιλέτο μοσχαριού', price:61.00}
+  ]},
+  { id:'steaks', items:[
+    {id:'st1', en:'Grilled Steak', de:'Gegrilltes Steak', it:'Bistecca alla Griglia', el:'Μπριζόλα Σχάρας', desc_en:'Sirloin steak, grilled to your liking', desc_de:'Sirloin-Steak nach Wunsch gegrillt', desc_it:'Bistecca di sirloin, grigliata a piacere', desc_el:'Μπριζόλα sirloin, ψητή κατά βούληση', price:17.50},
+    {id:'st2', en:'Pepper Steak', de:'Pfeffersteak', it:'Bistecca al Pepe', el:'Μπριζόλα Πιπεριάς', desc_en:'Sirloin steak with a bold green pepper sauce', desc_de:'Sirloin-Steak mit grüner Pfeffersauce', desc_it:'Bistecca di sirloin con salsa al pepe verde', desc_el:'Μπριζόλα sirloin με σάλτσα πράσινου πιπεριού', price:19.00},
+    {id:'st3', en:'Steak with Sautéed Onions', de:'Steak mit gebratenen Zwiebeln', it:'Bistecca con Cipolle Saltate', el:'Μπριζόλα με Σοταρισμένα Κρεμμύδια', desc_en:'Sirloin steak topped with sautéed onions', desc_de:'Sirloin-Steak mit gebratenen Zwiebeln', desc_it:'Bistecca di sirloin con cipolle saltate', desc_el:'Μπριζόλα sirloin με σοταρισμένα κρεμμύδια', price:19.00},
+    {id:'st4', en:'Steak à la Crème', de:'Steak à la Crème', it:'Bistecca à la Crème', el:'Μπριζόλα Κρέμας', desc_en:'Sirloin steak in a rich cream sauce', desc_de:'Sirloin-Steak in Sahnesauce', desc_it:'Bistecca di sirloin in ricca salsa di panna', desc_el:'Μπριζόλα sirloin σε πλούσια κρεμώδη σάλτσα', price:19.00},
+    {id:'st5', en:'Steak Madeira', de:'Steak Madeira', it:'Bistecca alla Madeira', el:'Μπριζόλα Μαδέιρα', desc_en:'Sirloin steak with a classic Madeira wine sauce', desc_de:'Sirloin-Steak mit Madeirawein-Sauce', desc_it:'Bistecca di sirloin con salsa al vino Madeira', desc_el:'Μπριζόλα sirloin με σάλτσα κρασιού Madeira', price:19.50},
+    {id:'st6', en:'Yianni Steak', de:'Yianni Steak', it:'Bistecca Yianni', el:'Μπριζόλα Γιάννη', desc_en:"Chef's own preparation", desc_de:'Zubereitung des Küchenchefs', desc_it:'Preparazione dello chef', desc_el:'Ιδιαίτερη συνταγή του σεφ', price:19.00},
+    {id:'st7', en:'Rib Eye Black Angus', de:'Rib Eye Black Angus', it:'Rib Eye Black Angus', el:'Rib Eye Black Angus', desc_en:'Premium cut, intense marbling', desc_de:'Premium-Schnitt, intensive Marmorierung', desc_it:'Taglio pregiato, intensa marezzatura', desc_el:'Εκλεκτή κοπή, έντονη μαρμάρωση', price:36.00},
+    {id:'st8', en:'Tagliata Black Angus', de:'Tagliata Black Angus', it:'Tagliata Black Angus', el:'Ταλιάτα Black Angus', desc_en:'Sliced & served with rocket and parmesan', desc_de:'Aufgeschnitten mit Rucola und Parmesan', desc_it:'Affettata con rucola e parmigiano', desc_el:'Κομμένη με ρόκα και παρμεζάνα', price:19.50}
+  ]},
+  { id:'fish', items:[
+    {id:'fi1', en:'Swordfish Fillet', de:'Schwertfischfilet', it:'Filetto di Pesce Spada', el:'Ξιφίας Φιλέτο', price:16.50},
+    {id:'fi2', en:'Sea Bream', de:'Dorade', it:'Orata', el:'Τσιπούρα', price:18.00},
+    {id:'fi3', en:'Sea Bass', de:'Wolfsbarsch', it:'Branzino', el:'Λαβράκι', price:18.00},
+    {id:'fi4', en:'Grilled Salmon', de:'Gegrillter Lachs', it:'Salmone alla Griglia', el:'Σολωμός Σχάρας', price:19.00},
+    {id:'fi5', en:'Grilled Prawns', de:'Gegrillte Garnelen', it:'Gamberoni alla Griglia', el:'Γαρίδες Σχάρας', price:18.00},
+    {id:'fi6', en:'Garlic Prawns', de:'Knoblauchgarnelen', it:"Gamberoni all'Aglio", el:'Γαρίδες Σκορδάτες', price:19.00},
+    {id:'fi7', en:'Grilled Octopus', de:'Gegrillter Oktopus', it:'Polpo alla Griglia', el:'Χταπόδι Σχάρας', price:20.00},
+    {id:'fi8', en:'Fried Calamari', de:'Frittierte Calamari', it:'Calamari Fritti', el:'Καλαμαράκια Τηγανητά', price:19.00},
+    {id:'fi9', en:'Steamed Mussels', de:'Gedämpfte Muscheln', it:'Cozze al Vapore', el:'Μύδια Αχνιστά', price:15.00},
+    {id:'fi10', en:'Mix Fish for 2', de:'Fischplatte für 2', it:'Mix di Pesce per 2', el:'Ψαροπιάτο για 2', price:71.00},
+    {id:'fi11', en:'Lobster', de:'Hummer', it:'Aragosta', el:'Αστακός', mkt:true}
+  ]},
+  { id:'kids', items:[
+    {id:'ki1', en:'Chicken Nuggets', de:'Chicken Nuggets', it:'Chicken Nuggets', el:'Κοτομπουκιές', price:7.00},
+    {id:'ki2', en:'Fish Croquettes', de:'Fischkroketten', it:'Crocchette di Pesce', el:'Κροκέτες Ψαριού', price:7.50},
+    {id:'ki3', en:'Hamburger', de:'Hamburger', it:'Hamburger', el:'Χάμπουργκερ', price:7.50},
+    {id:'ki4', en:'Spaghetti', de:'Spaghetti', it:'Spaghetti', el:'Σπαγγέτι', price:7.50}
+  ]},
+  { id:'wines', isWines:true, items:[
+    {id:'wh1', en:'Glass of Wine', de:'Glas Wein', it:'Bicchiere di Vino', el:'Ποτήρι Κρασί', desc_en:'White · Red · Rosé', desc_de:'Weiß · Rot · Rosé', desc_it:'Bianco · Rosso · Rosé', desc_el:'Λευκό · Κόκκινο · Ροζέ', price:4.00, sub:'house'},
+    {id:'wh2', en:'Small Carafe 0.5lt', de:'Kleine Karaffe 0.5lt', it:'Piccola Caraffa 0.5lt', el:'Μικρή Καράφα 0.5lt', desc_en:'White · Red · Rosé', desc_de:'Weiß · Rot · Rosé', desc_it:'Bianco · Rosso · Rosé', desc_el:'Λευκό · Κόκκινο · Ροζέ', price:8.00, sub:'house'},
+    {id:'wh3', en:'Large Carafe 1lt', de:'Große Karaffe 1lt', it:'Grande Caraffa 1lt', el:'Μεγάλη Καράφα 1lt', desc_en:'White · Red · Rosé', desc_de:'Weiß · Rot · Rosé', desc_it:'Bianco · Rosso · Rosé', desc_el:'Λευκό · Κόκκινο · Ροζέ', price:14.00, sub:'house'},
+    {id:'ww1', en:'Malagouzia Ktima Akrani — Dry', de:'Malagouzia Ktima Akrani — Trocken', it:'Malagouzia Ktima Akrani — Secco', el:'Μαλαγουζιά Κτήμα Ακράνι — Ξηρό', desc_en:'Apricot, peach & toasted bread. Creamy texture, long finish.', desc_de:'Aprikose, Pfirsich & geröstetes Brot. Cremige Textur, langer Abgang.', desc_it:'Albicocca, pesca & pane tostato. Texture cremosa, finale lungo.', desc_el:'Βερίκοκο, ροδάκινο & ψητό ψωμί. Κρεμώδης υφή, μακρύ φινίρισμα.', price:36.00, sub:'white'},
+    {id:'ww2', en:'Chateau Julia Chardonnay', de:'Chateau Julia Chardonnay', it:'Chateau Julia Chardonnay', el:'Chateau Julia Chardonnay', desc_en:'Tropical fruits with citrus hints. Opulent and harmonious.', desc_de:'Tropische Früchte mit Zitrushintergründen. Opulent und harmonisch.', desc_it:'Frutta tropicale con sentori di agrumi. Opulento e armonioso.', desc_el:'Τροπικά φρούτα με εσπεριδοειδή. Πλούσιο και αρμονικό.', price:44.00, sub:'white'},
+    {id:'ww3', en:'Amethystos White', de:'Amethystos Weiß', it:'Amethystos Bianco', el:'Αμέθυστος Λευκό', desc_en:'Sauvignon Blanc & Assyrtiko. Peach, mango, pineapple on citrus background.', desc_de:'Sauvignon Blanc & Assyrtiko. Pfirsich, Mango, Ananas auf Zitrushintergrund.', desc_it:'Sauvignon Blanc & Assyrtiko. Pesca, mango, ananas su fondo agrumato.', desc_el:'Sauvignon Blanc & Ασύρτικο. Ροδάκινο, μάνγκο, ανανάς σε φόντο εσπεριδοειδών.', price:39.00, sub:'white'},
+    {id:'ww4', en:'Tesseris Limnes', de:'Tesseris Limnes', it:'Tesseris Limnes', el:'Τέσσερις Λίμνες', desc_en:'Chardonnay 60% & Gewurztraminer 40%. Rose petals, peach, apricot, lychee.', desc_de:'Chardonnay 60% & Gewurztraminer 40%. Rosenblüten, Pfirsich, Aprikose, Lychee.', desc_it:'Chardonnay 60% & Gewurztraminer 40%. Petali di rosa, pesca, albicocca, lychee.', desc_el:'Chardonnay 60% & Gewurztraminer 40%. Ροδοπέταλα, ροδάκινο, βερίκοκο, λίτσι.', price:46.00, sub:'white'},
+    {id:'wr1', en:'Petra Marinou', de:'Petra Marinou', it:'Petra Marinou', el:'Πέτρα Μαρίνου', desc_en:'Mavrothiriko & Moscato. Red fruits & herbs. Refreshing with delicate tannins.', desc_de:'Mavrothiriko & Moscato. Rote Früchte & Kräuter. Erfrischend mit feinen Tanninen.', desc_it:'Mavrothiriko & Moscato. Frutti rossi ed erbe. Fresco con tannini delicati.', desc_el:'Μαυροθήρικο & Μοσχάτο. Κόκκινα φρούτα & βότανα. Δροσιστικό με απαλές τανίνες.', price:37.00, sub:'rose'},
+    {id:'wr2', en:'Akakies', de:'Akakies', it:'Akakies', el:'Ακακίες', desc_en:'Xinomavro 100%. Rich pink colour. Ripe strawberry & red forest fruits.', desc_de:'Xinomavro 100%. Reiches Rosa. Reife Erdbeere & rote Waldfrüchte.', desc_it:'Xinomavro 100%. Colore rosa intenso. Fragola matura & frutti rossi di bosco.', desc_el:'Ξινόμαυρο 100%. Πλούσιο ροζέ. Ώριμη φράουλα & κόκκινα δασικά φρούτα.', price:26.00, sub:'rose'},
+    {id:'wrd1', en:'Ktima Biblia Chora', de:'Ktima Biblia Chora', it:'Ktima Biblia Chora', el:'Κτήμα Βιβλία Χώρα', desc_en:'Cabernet Sauvignon, Merlot & Agiorgitiko. Red fruits, vanilla, cedar, chocolate.', desc_de:'Cabernet Sauvignon, Merlot & Agiorgitiko. Rote Früchte, Vanille, Zeder, Schokolade.', desc_it:'Cabernet Sauvignon, Merlot & Agiorgitiko. Frutti rossi, vaniglia, cedro, cioccolato.', desc_el:'Cabernet Sauvignon, Merlot & Αγιωργίτικο. Κόκκινα φρούτα, βανίλια, κέδρος, σοκολάτα.', price:48.00, sub:'red'},
+    {id:'wrd2', en:'Paranga Kir-Yianni', de:'Paranga Kir-Yianni', it:'Paranga Kir-Yianni', el:'Παράγκα Κυρ-Γιάννη', desc_en:'Merlot 50%, Xinomavro 25%, Syrah 25%. Red forest fruits, cherry, rose petals.', desc_de:'Merlot 50%, Xinomavro 25%, Syrah 25%. Rote Waldfrüchte, Kirsche, Rosenblüten.', desc_it:'Merlot 50%, Xinomavro 25%, Syrah 25%. Frutti rossi, ciliegia, petali di rosa.', desc_el:'Merlot 50%, Ξινόμαυρο 25%, Syrah 25%. Κόκκινα φρούτα, κεράσι, ροδοπέταλα.', price:25.00, sub:'red'},
+    {id:'wrd3', en:'Ktima Akrani Red', de:'Ktima Akrani Rot', it:'Ktima Akrani Rosso', el:'Κτήμα Ακράνι Κόκκινο', desc_en:'Raspberries, blackberries, black pepper. Light to medium body.', desc_de:'Himbeeren, Brombeeren, schwarzer Pfeffer. Leichter bis mittlerer Körper.', desc_it:'Lamponi, more, pepe nero. Corpo leggero-medio.', desc_el:'Βατόμουρα, σμέουρα, μαύρο πιπέρι. Ελαφρύ έως μεσαίο σώμα.', price:37.00, sub:'red'},
+    {id:'wrd4', en:'Magic Mountain', de:'Magic Mountain', it:'Magic Mountain', el:'Magic Mountain', desc_en:'Cabernet Franc & Sauvignon. Deep ruby. Red & black fruits, tobacco, spices.', desc_de:'Cabernet Franc & Sauvignon. Tiefes Rubinrot. Rote & schwarze Früchte, Tabak, Gewürze.', desc_it:'Cabernet Franc & Sauvignon. Rosso rubino profondo. Frutti rossi & neri, tabacco, spezie.', desc_el:'Cabernet Franc & Sauvignon. Βαθύ ρουμπινί. Κόκκινα & μαύρα φρούτα, καπνός, μπαχαρικά.', price:98.00, sub:'red'}
+  ]},
+  { id:'beer', items:[
+    {id:'be1', en:'Alfa Draft Large', de:'Alfa Fassbier Groß', it:'Alfa Alla Spina Grande', el:'Alfa Βαρελίσια Μεγάλη', price:4.50},
+    {id:'be2', en:'Alfa Draft Small', de:'Alfa Fassbier Klein', it:'Alfa Alla Spina Piccola', el:'Alfa Βαρελίσια Μικρή', price:3.00},
+    {id:'be3', en:'Amstel Radler', de:'Amstel Radler', it:'Amstel Radler', el:'Amstel Radler', price:4.00},
+    {id:'be4', en:'Mythos 500ml', de:'Mythos 500ml', it:'Mythos 500ml', el:'Mythos 500ml', price:4.00},
+    {id:'be5', en:'Kaiser 500ml', de:'Kaiser 500ml', it:'Kaiser 500ml', el:'Kaiser 500ml', price:4.00}
+  ]},
+  { id:'spirits', items:[
+    {id:'sp1', en:'Spirits', de:'Spirituosen', it:'Distillati', el:'Σπίριτς', price:6.00},
+    {id:'sp2', en:'Liqueur', de:'Likör', it:'Liquore', el:'Λικέρ', price:6.00},
+    {id:'sp3', en:'Metaxa 3★', de:'Metaxa 3★', it:'Metaxa 3★', el:'Μεταξά 3★', price:5.00},
+    {id:'sp4', en:'Metaxa 5★', de:'Metaxa 5★', it:'Metaxa 5★', el:'Μεταξά 5★', price:6.00},
+    {id:'sp5', en:'Metaxa 7★', de:'Metaxa 7★', it:'Metaxa 7★', el:'Μεταξά 7★', price:7.00},
+    {id:'sp6', en:'Metaxa Special', de:'Metaxa Special', it:'Metaxa Special', el:'Μεταξά Special', price:8.00},
+    {id:'sp7', en:'Raki', de:'Raki', it:'Raki', el:'Ρακί', price:3.50},
+    {id:'sp8', en:'Rakomelo', de:'Rakomelo', it:'Rakomelo', el:'Ρακόμελο', price:5.00}
+  ]}
+];
+
+// ── STATE ─────────────────────────────────────────────────────────
+let lang = 'en';
+let panelLang = 'en';
+let order = {};
+
+// ── HELPERS ───────────────────────────────────────────────────────
+function getName(item, l) { return item[l || lang] || item.en; }
+function getDesc(item, l) { return item['desc_'+(l||lang)] || item.desc_en || ''; }
+
+// ── LANG ──────────────────────────────────────────────────────────
+function setLang(l) {
+  lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.textContent.trim().toLowerCase() === l ||
+      (l==='el' && b.textContent.trim()==='ΕΛ'))
+  );
+  renderNav();
+  renderMenu();
+  renderFloatBtn();
+  document.getElementById('footerThanks').textContent = T[l].thanks;
+}
+
+function setPanelLang(l) {
+  panelLang = l;
+  document.querySelectorAll('.panel-lang-btn').forEach(b => {
+    const bl = b.textContent.trim().toLowerCase();
+    b.classList.toggle('active', bl === l || (l==='el' && b.textContent.trim()==='ΕΛ'));
+  });
+  document.getElementById('panelLangLabel').textContent = T[l].panelLangLabel;
+  document.getElementById('disclaimerText').textContent = T[l].disclaimer;
+  renderPanel();
+}
+
+// ── NAV ───────────────────────────────────────────────────────────
+const SECTION_IDS = ['couver','soups','salads','appetizers','pasta','greek','chicken','pork','grill','fillets','steaks','fish','kids','wines','beer','spirits'];
+
+function renderNav() {
+  const t = T[lang];
+  document.getElementById('catNav').innerHTML = SECTION_IDS.map((id, i) =>
+    `<button class="cat-nav-btn" data-id="${id}" onclick="scrollToSec('${id}')">${t.cats[i]}</button>`
+  ).join('');
+}
+
+function scrollToSec(id) {
+  const el = document.getElementById('sec-' + id);
+  if (el) el.scrollIntoView({ behavior:'smooth' });
+}
+
+// ── MENU ──────────────────────────────────────────────────────────
+function renderMenu() {
+  document.getElementById('menuContent').innerHTML = MENU.map(renderSection).join('');
+  initObserver();
+}
+
+function renderSection(sec) {
+  const title = T[lang].sections[sec.id] || sec.id;
+  let items = '';
+  if (sec.isWines) {
+    ['house','white','rose','red'].forEach((sub, i) => {
+      const subItems = sec.items.filter(x => x.sub===sub);
+      if (!subItems.length) return;
+      const labels = [T[lang].wineHouse, T[lang].wineWhite, T[lang].wineRose, T[lang].wineRed];
+      items += `<div class="wine-sub">${labels[i]}</div>` + subItems.map(renderItem).join('');
+    });
+  } else {
+    items = sec.items.map(renderItem).join('');
+  }
+  return `<div class="menu-section" id="sec-${sec.id}">
+    <div class="section-title">${title}</div>${items}</div>`;
+}
+
+function renderItem(item) {
+  const name = getName(item);
+  const desc = getDesc(item);
+  const t = T[lang];
+  const priceHtml = item.mkt
+    ? `<span class="item-price mkt">${t.mkt}</span>`
+    : `<span class="item-price">€${item.price.toFixed(2)}</span>`;
+  const mktDesc = item.mkt ? `<div class="item-desc">${t.mktDesc}</div>` : '';
+  return `<div class="menu-item">
+    <div class="item-info">
+      <div class="item-name">${name}</div>
+      ${desc ? `<div class="item-desc">${desc}</div>` : mktDesc}
+    </div>
+    <div class="item-right">
+      ${priceHtml}
+      ${!item.mkt ? `<button class="add-btn" onclick="addItem('${item.id}')">+</button>` : ''}
+    </div>
+  </div>`;
+}
+
+// ── ORDER ─────────────────────────────────────────────────────────
+function findItem(id) {
+  for (const sec of MENU) {
+    const f = sec.items.find(i => i.id===id);
+    if (f) return f;
+  }
+}
+
+function addItem(id) {
+  const item = findItem(id);
+  if (!item) return;
+  order[id] ? order[id].qty++ : (order[id] = { item, qty:1 });
+  renderFloatBtn();
+  if (document.getElementById('orderPanel').classList.contains('open')) renderPanel();
+}
+
+function changeQty(id, delta) {
+  if (!order[id]) return;
+  order[id].qty += delta;
+  if (order[id].qty <= 0) delete order[id];
+  renderFloatBtn();
+  renderPanel();
+}
+
+function showConfirm() {
+  const t = T[panelLang];
+  document.getElementById('confirmTitle').textContent = t.confirmTitle;
+  document.getElementById('confirmMsg').textContent = t.confirmMsg;
+  document.getElementById('confirmCancel').textContent = t.confirmCancel;
+  document.getElementById('confirmOk').textContent = t.confirmOk;
+  document.getElementById('confirmOverlay').classList.add('open');
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('open');
+}
+
+function confirmClear() {
+  closeConfirm();
+  order = {};
+  renderFloatBtn();
+  renderPanel();
+}
+
+function clearOrder() {
+  showConfirm();
+}
+
+function totalItems() { return Object.values(order).reduce((s,o)=>s+o.qty,0); }
+function totalPrice() { return Object.values(order).reduce((s,o)=>s+o.qty*o.item.price,0); }
+
+function renderFloatBtn() {
+  const el = document.getElementById('orderFloat');
+  const n = totalItems();
+  el.classList.toggle('visible', n > 0);
+  if (n > 0) {
+    document.getElementById('orderBadge').textContent = n;
+    document.getElementById('floatTotal').textContent = '€'+totalPrice().toFixed(2);
+    document.getElementById('floatLabel').textContent = T[lang].floatLabel;
+  }
+}
+
+function renderPanel() {
+  const t = T[panelLang];
+  document.getElementById('panelTitle').textContent = t.panelTitle;
+  document.getElementById('totalLabel').textContent = t.totalLabel;
+  document.getElementById('clearBtn').textContent = t.clearBtn;
+
+  const container = document.getElementById('panelItems');
+  const keys = Object.keys(order);
+  if (!keys.length) {
+    container.innerHTML = `<div class="empty-msg">${t.emptyMsg}</div>`;
+    document.getElementById('panelTotal').textContent = '€0.00';
+    return;
+  }
+  container.innerHTML = keys.map(id => {
+    const { item, qty } = order[id];
+    return `<div class="order-item">
+      <div class="order-item-name">${getName(item, panelLang)}</div>
+      <div class="order-item-controls">
+        <button class="qty-btn" onclick="changeQty('${id}',-1)">−</button>
+        <span class="qty-num">${qty}</span>
+        <button class="qty-btn" onclick="changeQty('${id}',1)">+</button>
+      </div>
+      <div class="order-item-price">€${(qty*item.price).toFixed(2)}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('panelTotal').textContent = '€'+totalPrice().toFixed(2);
+}
+
+function openPanel() {
+  renderPanel();
+  document.getElementById('orderOverlay').classList.add('open');
+  document.getElementById('orderPanel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePanel() {
+  document.getElementById('orderOverlay').classList.remove('open');
+  document.getElementById('orderPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ── INTERSECTION OBSERVER ─────────────────────────────────────────
+function initObserver() {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id.replace('sec-','');
+        document.querySelectorAll('.cat-nav-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.id===id));
+        const active = document.querySelector(`.cat-nav-btn[data-id="${id}"]`);
+        if (active) active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+  document.querySelectorAll('.menu-section').forEach(s => observer.observe(s));
+}
+
+// ── STICKY NAV FIX ────────────────────────────────────────────────
+function fixNavTop() {
+  const header = document.querySelector('.header');
+  const nav = document.querySelector('.cat-nav');
+  if (header && nav) {
+    nav.style.top = header.offsetHeight + 'px';
+  }
+}
+
+// ── BOOT ──────────────────────────────────────────────────────────
+renderNav();
+renderMenu();
+document.getElementById('footerThanks').textContent = T[lang].thanks;
+document.getElementById('disclaimerText').textContent = T[lang].disclaimer;
+fixNavTop();
+window.addEventListener('resize', fixNavTop);
+// Run again after fonts load (may change header height)
+window.addEventListener('load', fixNavTop);
+</script>
+</body>
+</html>
